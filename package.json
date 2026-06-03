@@ -1,0 +1,27 @@
+{
+  "name": "datacanvas-ai-mern-bi-dashboard",
+  "version": "1.0.0",
+  "description": "AI-powered MERN stack business intelligence dashboard for CSV analytics and chart generation.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "client": "npm run dev --prefix client",
+    "server": "npm run dev --prefix server",
+    "build": "npm run build --prefix client",
+    "docs:pdf": "node scripts/update-progress-pdf.js",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  },
+  "dependencies": {
+    "pdfkit": "^0.17.2"
+  }
+}

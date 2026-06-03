@@ -1,0 +1,352 @@
+{
+  "title": "DataCanvas Final Project Report",
+  "subtitle": "MERN stack business intelligence app with AI chart generation",
+  "status": "Final project ready to explain and demo",
+  "entries": [
+    {
+      "step": "0. Problem and solution summary",
+      "mainThings": [
+        "Problem: small businesses have useful CSV sales/customer/expense data but cannot easily turn it into charts because they do not know SQL, MongoDB aggregation, or BI tools like Tableau.",
+        "Pain point: a simple question such as 'Which city generated the most revenue?' often requires a developer or analyst to manually clean data, write a query, and build a chart.",
+        "Solution: DataCanvas lets a user upload a CSV file, ask a business question in natural language, and instantly receive a chart or table.",
+        "How it solves the problem: the backend infers the CSV schema, stores rows in MongoDB, sends only the schema and user question to Groq/LangChain, sanitizes the generated MongoDB aggregation pipeline, executes it safely, and returns chart-ready results to React.",
+        "Business value: non-technical users can explore their own data without waiting for a developer, while the app still keeps query execution controlled and safe."
+      ]
+    },
+    {
+      "step": "0.1 Final project capabilities",
+      "mainThings": [
+        "Authentication with user-specific datasets.",
+        "CSV upload, parsing, data cleaning, and schema inference.",
+        "Natural-language question answering through Groq and LangChain.",
+        "Safe MongoDB aggregation pipeline generation and execution.",
+        "Dynamic bar, line, pie, and table visualization using Recharts.",
+        "Question guide with professional examples generated from the uploaded CSV schema.",
+        "Query history, query plan caching, pinned dashboard charts, chart PNG export, and basic line-chart forecasting.",
+        "Living PDF documentation that records the project decisions, progress, completion status, and final test flow."
+      ]
+    },
+    {
+      "step": "0.2 Complete project folder structure",
+      "mainThings": [
+        "MernStack/ - root workspace for the full MERN project.",
+        "client/ - React frontend built with Vite.",
+        "client/src/ - frontend source code.",
+        "client/src/api/ - Axios API client and auth token request setup.",
+        "client/src/components/ - reusable React screens and UI sections such as upload, dataset details, query panel, chart card, and pinned dashboard.",
+        "client/src/context/ - authentication context provider and shared auth state.",
+        "client/src/hooks/ - custom frontend hooks such as useAuth.",
+        "client/public/ - static frontend assets such as icons and favicon.",
+        "client/dist/ - production frontend build output.",
+        "server/ - Express backend API.",
+        "server/src/config/ - MongoDB connection setup.",
+        "server/src/middleware/ - authentication, database guard, and error handling middleware.",
+        "server/src/models/ - Mongoose models for User, Dataset, QueryHistory, QueryCache, and PinnedChart.",
+        "server/src/routes/ - API routes for auth, datasets, queries, history, pins, and health.",
+        "server/src/services/ - core backend logic for CSV parsing, AI query planning, pipeline sanitizing, query running, and chart metadata.",
+        "server/scripts/ - backend helper scripts such as CSV verification.",
+        "docs/ - project documentation files and generated final PDF.",
+        "scripts/ - root utility scripts, including the PDF generator.",
+        "sales_data.csv - sample CSV used for demo and testing.",
+        "README.md, package.json, package-lock.json - project instructions, scripts, and dependency lock files."
+      ]
+    },
+    {
+      "step": "0.3 Main frontend files and short working",
+      "mainThings": [
+        "client/src/main.jsx - starts the React app and mounts it into the browser.",
+        "client/src/App.jsx - chooses between authentication and the protected dashboard experience.",
+        "client/src/api/client.js - creates the Axios client and automatically attaches the JWT token to API requests.",
+        "client/src/context/AuthContext.jsx - stores login state, register/login/logout actions, and current user loading.",
+        "client/src/components/AuthScreen.jsx - login and register user interface.",
+        "client/src/components/Dashboard.jsx - main authenticated workspace with Datasets and Dashboard tabs.",
+        "client/src/components/DatasetUpload.jsx - handles CSV file selection, drag/drop, FormData creation, and upload to /api/datasets.",
+        "client/src/components/DatasetDetails.jsx - shows selected dataset metadata, schema, preview rows, and the AI question panel.",
+        "client/src/components/QueryPanel.jsx - sends natural-language questions to /api/queries, shows suggestions based on schema, displays history, and allows pinning a result.",
+        "client/src/components/ChartCard.jsx - renders table, bar, line, and pie results using Recharts, supports PNG export through html2canvas, and adds simple line-chart forecasting.",
+        "client/src/components/PinnedDashboard.jsx - loads saved chart pins and re-runs saved MongoDB pipelines so dashboard charts stay updated."
+      ]
+    },
+    {
+      "step": "0.4 Main backend files and short working",
+      "mainThings": [
+        "server/src/index.js - starts the Express server on the configured port.",
+        "server/src/app.js - configures CORS, JSON parsing, logging, routes, database protection, 404 handling, and centralized error handling.",
+        "server/src/config/db.js - connects the backend to MongoDB Atlas using environment variables.",
+        "server/src/routes/authRoutes.js - registers users, logs users in, hashes passwords with bcrypt, and returns JWT tokens.",
+        "server/src/routes/datasetRoutes.js - accepts CSV uploads through Multer, parses rows, creates Dataset metadata, stores rows in MongoDB, previews data, and deletes datasets.",
+        "server/src/routes/queryRoutes.js - validates the selected dataset and question, then runs the AI query workflow.",
+        "server/src/routes/historyRoutes.js - returns recent questions for the logged-in user.",
+        "server/src/routes/pinRoutes.js - saves chart pipelines as pins, reloads pinned charts by executing saved pipelines, and removes pins.",
+        "server/src/models/User.js - user account schema.",
+        "server/src/models/Dataset.js - dataset metadata, inferred columns, sample rows, row count, and MongoDB collection name.",
+        "server/src/models/QueryHistory.js - stores each asked question and its result metadata.",
+        "server/src/models/QueryCache.js - stores a reusable AI-generated query plan for repeated questions.",
+        "server/src/models/PinnedChart.js - stores saved dashboard chart definitions.",
+        "server/src/services/csvService.js - reads and cleans CSV content.",
+        "server/src/services/queryPlanner.js - uses LangChain and Groq to convert a question into a MongoDB aggregation pipeline.",
+        "server/src/services/pipelineSanitizer.js - allows only safe read-only MongoDB aggregation stages and blocks dangerous operators.",
+        "server/src/services/queryRunner.js - checks cache, creates or reuses a plan, sanitizes it, runs MongoDB aggregation, builds chart metadata, and saves history.",
+        "server/src/services/chartService.js - decides chart type, xKey, yKey, and title from returned aggregation rows."
+      ]
+    },
+    {
+      "step": "0.5 AI approach and what LangChain does",
+      "mainThings": [
+        "Approach used: text-to-query planning. The app does not send the whole CSV to the AI. It sends the user question plus the dataset schema, field types, and a few examples.",
+        "LangChain role: LangChain is the wrapper that connects Node.js code to the Groq chat model. In this project it creates a ChatGroq model, sends a system prompt and human question, and receives the model response.",
+        "Groq role: Groq runs the LLM model and returns a JSON plan containing pipeline, chartType, and explanation.",
+        "Why LangChain helps: it standardizes the model call, message format, API key usage, model selection, and future replacement of the LLM provider if needed.",
+        "The prompt tells the AI to return only JSON, use exact schema field names, choose from allowed chart types, and generate only read-only MongoDB aggregation stages.",
+        "A local fallback planner exists for demo reliability. If GROQ_API_KEY is missing or Groq fails, simple questions such as revenue by city still work using local rules.",
+        "The generated AI plan is not trusted directly. It is sanitized before execution, so unsafe MongoDB stages are blocked."
+      ]
+    },
+    {
+      "step": "0.6 How CSV reading works",
+      "mainThings": [
+        "Frontend: the user selects a .csv file in DatasetUpload, and the file is sent as FormData to POST /api/datasets.",
+        "Upload handling: the backend uses Multer memoryStorage, so the CSV is available as req.file.buffer without first saving it to disk.",
+        "CSV parser: csv-parse/sync reads the buffer as UTF-8 text, supports headers with columns: true, skips empty lines, trims values, handles BOM, and relaxes column count issues.",
+        "Header normalization: original CSV headers are converted into safe lowercase MongoDB field keys, for example Sale Date becomes sale_date.",
+        "Type inference: the first 50 rows are sampled. Each value is checked as boolean, number, date, or string. A type wins when at least 70 percent of non-empty sampled values match.",
+        "Data cleaning: empty values become null, numbers remove currency symbols and commas, dates become JavaScript Date objects, booleans become true/false, and strings are trimmed.",
+        "Storage: each uploaded dataset gets a unique MongoDB collection name. Every row is inserted with _datasetId, _ownerId, and _createdAt so user data stays separated.",
+        "Dataset metadata: Dataset stores row count, cleaned column schema, original headers, sample rows, and collection name for later AI planning."
+      ]
+    },
+    {
+      "step": "0.7 Technique used to generate charts",
+      "mainThings": [
+        "Technique used: AI-assisted MongoDB aggregation plus frontend chart rendering.",
+        "The AI generates the aggregation pipeline, not the visual chart itself.",
+        "MongoDB executes the pipeline and returns grouped rows such as [{ _id: 'Lahore', total: 12000 }].",
+        "chartService chooses chart metadata from the returned rows. The first key becomes xKey/category, and the first numeric key after that becomes yKey/value.",
+        "If no numeric yKey exists, the result is shown as a table.",
+        "Recharts renders bar, line, and pie charts in React using the chart metadata and returned rows.",
+        "For trend questions, the prompt can generate a $dateToString monthly grouping, and the frontend renders it as a line chart.",
+        "For simple forecasting, ChartCard applies linear regression on line-chart points and draws forecast values as a dashed line.",
+        "PNG export uses html2canvas to capture the chart card surface and download it as an image."
+      ]
+    },
+    {
+      "step": "0.8 Answer to explain in viva or presentation",
+      "mainThings": [
+        "Problem first: users have CSV data but cannot easily analyze it because writing queries and creating charts needs technical knowledge.",
+        "Solution: DataCanvas is a MERN app where users upload CSV data, ask normal English questions, and get charts automatically.",
+        "Frontend explanation: React handles login, CSV upload, dataset preview, question input, chart rendering, history, pins, and export.",
+        "Backend explanation: Express validates users and requests, parses CSV files, stores data in MongoDB, asks Groq through LangChain for a query plan, sanitizes the plan, executes aggregation, and returns chart-ready data.",
+        "MongoDB explanation: Mongoose stores users and dataset metadata, while actual CSV rows are stored in dynamic MongoDB collections per dataset.",
+        "LangChain explanation: LangChain connects our Node backend with Groq LLM and sends structured messages. It helps convert a natural-language question into a JSON MongoDB aggregation plan.",
+        "CSV explanation: Multer receives the file in memory, csv-parse reads rows from the buffer, then our service normalizes headers, infers types, cleans values, and inserts documents into MongoDB.",
+        "Chart explanation: charts are generated by executing MongoDB aggregation and using Recharts on the frontend. The AI only decides the query and requested chart type.",
+        "Safety explanation: the pipeline sanitizer only allows read-only stages and blocks dangerous stages like $out, $merge, $lookup, $where, and $function before MongoDB runs anything.",
+        "Final approach summary: MERN for the application, MongoDB aggregation for data analysis, LangChain plus Groq for natural-language query planning, Recharts for visualization, and html2canvas for chart export."
+      ]
+    },
+    {
+      "step": "1. Project scaffold",
+      "mainThings": [
+        "Created a Vite React client in client/.",
+        "Created an Express API in server/.",
+        "Added root scripts to run frontend and backend together."
+      ]
+    },
+    {
+      "step": "2. Backend foundation",
+      "mainThings": [
+        "Added environment-based MongoDB Atlas connection.",
+        "Added health route that reports API and database status.",
+        "Added centralized 404 and error handling."
+      ]
+    },
+    {
+      "step": "3. Authentication",
+      "mainThings": [
+        "Added User model with hashed passwords.",
+        "Added register, login, and current-user endpoints.",
+        "Added JWT middleware for protected routes."
+      ]
+    },
+    {
+      "step": "4. CSV intake engine",
+      "mainThings": [
+        "Added Multer memory upload for CSV files.",
+        "Added parser that cleans empty values, numbers, dates, and booleans.",
+        "Added schema inference from the first 50 rows.",
+        "Stores each upload in a separate MongoDB collection for that user."
+      ]
+    },
+    {
+      "step": "5. React dashboard",
+      "mainThings": [
+        "Added login/register screen.",
+        "Added protected dashboard shell.",
+        "Added CSV upload, dataset list, schema table, and row preview."
+      ]
+    },
+    {
+      "step": "6. Verification",
+      "mainThings": [
+        "Verified the sample CSV parser against sales_data.csv.",
+        "Verified the React production build.",
+        "Verified the API health route at http://localhost:5000/api/health.",
+        "MongoDB Atlas is configured through server/.env."
+      ]
+    },
+    {
+      "step": "7. MongoDB Atlas connection",
+      "mainThings": [
+        "Created server/.env from the provided Atlas connection details.",
+        "Set the active MongoDB database to datacanvas.",
+        "Restarted the local dev servers so dotenv loaded the new configuration.",
+        "Confirmed API health reports database.connected as true."
+      ]
+    },
+    {
+      "step": "8. Week 2 query backend",
+      "mainThings": [
+        "Added LangChain + Groq package support on the Express backend.",
+        "Added POST /api/queries for natural-language dataset questions.",
+        "Built a prompt planner that sends schema, not raw CSV data, to the LLM.",
+        "Added a local fallback planner for the sample revenue-by-city demo when GROQ_API_KEY is empty."
+      ]
+    },
+    {
+      "step": "9. Query sanitizer and executor",
+      "mainThings": [
+        "Added an aggregation pipeline sanitizer before MongoDB execution.",
+        "Allowed only read-only stages such as $match, $group, $sort, $project, $limit, $addFields, and $count.",
+        "Blocked unsafe operators such as $out, $merge, $lookup, $where, $function, and $accumulator.",
+        "Added automatic query limits so chart responses stay small and fast."
+      ]
+    },
+    {
+      "step": "10. Prompt-to-chart frontend",
+      "mainThings": [
+        "Added an Ask your data panel inside the selected dataset view.",
+        "Connected the prompt bar to the backend query endpoint.",
+        "Added Recharts rendering for bar, line, pie, and table results.",
+        "Mapped chart axes dynamically using the first result key as the category and the second numeric key as the value.",
+        "Added a collapsible MongoDB pipeline viewer under every result."
+      ]
+    },
+    {
+      "step": "11. Week 2 verification",
+      "mainThings": [
+        "Verified client lint passes.",
+        "Verified the React production build passes.",
+        "Verified the backend app loads with the new query route.",
+        "Ran a full API flow: register test user, upload sales_data.csv, ask revenue by city, receive bar-chart-ready results, and clean up the test dataset.",
+        "Confirmed the sample result used chart type bar with xKey _id and yKey total."
+      ]
+    },
+    {
+      "step": "12. Groq API activation",
+      "mainThings": [
+        "Configured GROQ_API_KEY in server/.env.",
+        "Restarted the local dev servers so the backend loaded the Groq key.",
+        "Ran the full prompt-to-chart test again using sales_data.csv.",
+        "Confirmed the query source changed from local-fallback to groq.",
+        "Confirmed the Groq-backed response returned bar chart metadata with xKey _id and yKey total."
+      ]
+    },
+    {
+      "step": "13. Product layer completion",
+      "mainThings": [
+        "Added query history storage and a recent-question panel.",
+        "Added query plan caching so repeated questions can skip another LLM planning call.",
+        "Added pinned charts with saved pipelines.",
+        "Pinned dashboard charts recalculate from MongoDB each time the dashboard loads.",
+        "Dataset deletion now cleans up related pins, cache entries, and history."
+      ]
+    },
+    {
+      "step": "14. Business dashboard UI",
+      "mainThings": [
+        "Added Datasets and Dashboard tabs for a cleaner business workflow.",
+        "Added a professional pinned-dashboard grid for saved analytics.",
+        "Added chart export to PNG.",
+        "Added simple linear forecast support for line charts.",
+        "Polished layout, spacing, tabs, buttons, status states, and responsive behavior."
+      ]
+    },
+    {
+      "step": "15. Final readiness verification",
+      "mainThings": [
+        "Verified client lint passes.",
+        "Verified the React production build passes.",
+        "Verified the backend app loads with all routes.",
+        "Verified MongoDB health reports connected true.",
+        "Ran the final full workflow: register test user, upload sales_data.csv, ask a Groq-backed question, pin the result, reload pinned dashboard data, verify history, and clean up.",
+        "Confirmed the project is ready to run locally at http://localhost:5173."
+      ]
+    },
+    {
+      "step": "16. Questions users can ask",
+      "mainThings": [
+        "Bar chart examples: show me revenue by city as a bar chart; show revenue by category; top 5 products by revenue.",
+        "Pie chart examples: show category share as a pie chart; show city revenue share as a pie chart.",
+        "Line chart examples: show revenue over time; show monthly revenue trend; show sales by sale_date as a line chart.",
+        "Table examples: list top 10 products by revenue; show me a table of revenue by city.",
+        "Count examples: count orders by city; count products by category.",
+        "The system works best when the question mentions real column names or business words that match the uploaded CSV schema."
+      ]
+    },
+    {
+      "step": "17. In-app user guidance",
+      "mainThings": [
+        "Added a professional Question guide inside the analysis panel.",
+        "The guide appears after a dataset is selected and uses the uploaded CSV schema.",
+        "Users can see supported capabilities such as Rank, Compare, Trend, and Share.",
+        "Users can click suggested question templates to fill the prompt bar instantly.",
+        "The guide is isolated in QueryPanel and can be removed later without affecting upload, querying, charts, or dashboard pinning."
+      ]
+    },
+    {
+      "step": "18. Demo polish and dataset clarity",
+      "mainThings": [
+        "Cleared old analysis results automatically when the selected dataset changes, so a previous CSV chart does not remain on screen.",
+        "Changed row and column metrics to describe the selected dataset instead of combining all uploaded datasets.",
+        "Added an uploaded-datasets overview inside the Dashboard tab so users can see each uploaded CSV with its own rows and columns.",
+        "Made dataset cards clickable from the Dashboard tab so a user can jump back to the selected CSV analysis view.",
+        "Improved dataset selection after upload and delete so the UI does not hold stale dataset ids."
+      ]
+    },
+    {
+      "step": "19. How to use this project later after GitHub upload",
+      "mainThings": [
+        "Clone the GitHub repository with: git clone https://github.com/rai-wasif/MernStackAI-Project.git",
+        "Open the cloned folder and run npm run install:all to install root, backend, and frontend dependencies.",
+        "Create environment files by copying server/.env.example to server/.env and client/.env.example to client/.env.",
+        "Add your own MongoDB Atlas connection string, JWT secret, and Groq API key in server/.env.",
+        "Keep real .env files private because .gitignore prevents them from being uploaded to GitHub.",
+        "Start both frontend and backend with npm run dev from the root folder.",
+        "Open http://localhost:5173 for the React frontend.",
+        "The backend API runs at http://localhost:5000 and the health route is http://localhost:5000/api/health.",
+        "Register a new user account, upload sales_data.csv or another CSV, select the dataset, and ask a natural-language question.",
+        "Use npm run docs:pdf any time you want to regenerate the final PDF report after editing docs/week1-progress.json."
+      ]
+    },
+    {
+      "step": "20. Future enhancements to improve this project",
+      "mainThings": [
+        "Add role-based access control so admins can manage users, datasets, and system-level analytics.",
+        "Add refresh tokens, token rotation, and logout token invalidation for stronger authentication.",
+        "Add automated backend tests for auth, dataset upload, CSV parsing, query planning, sanitizer rules, pins, and history.",
+        "Add frontend component tests for upload, dataset selection, question guide, chart rendering, and dashboard pins.",
+        "Add drag-and-drop dashboard layout customization so users can arrange pinned charts.",
+        "Add more chart types such as area charts, scatter plots, stacked bars, heatmaps, and KPI cards.",
+        "Add advanced filters before asking AI questions, such as date range, category, city, product, and customer segment.",
+        "Add a semantic layer that maps business words like sales, income, orders, and customers to exact dataset fields.",
+        "Add multi-dataset analysis in a controlled way, for example comparing sales CSV data with expense CSV data.",
+        "Add file import support for Excel, Google Sheets export, and larger CSV files through streaming instead of memory upload.",
+        "Add production deployment setup using Docker, Render, Railway, Vercel, or another hosting platform.",
+        "Add audit logs to track uploaded files, generated queries, exported charts, pinned charts, and deleted datasets.",
+        "Add rate limiting and request throttling to protect the AI endpoint from abuse.",
+        "Add better forecast methods beyond simple linear regression, such as moving average or seasonal forecasting.",
+        "Add a report builder that exports selected charts and explanations into a PDF dashboard report."
+      ]
+    }
+  ]
+}

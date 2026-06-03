@@ -1,0 +1,201 @@
+product_name,revenue,city,category,sale_date
+Decathlon Yoga Mat,12176.1,Faisalabad,Sports,2024-12-01
+Sony WH-1000XM5,145462.38,Sargodha,Electronics,2024-06-15
+IKEA Kallax Shelf,34593.85,Larkana,Home & Kitchen,2024-06-03
+Nestle Nescafe Machine,43382.62,Gujranwala,Home & Kitchen,2024-02-16
+The Psychology of Money,1677.73,Bahawalpur,Books,2024-03-12
+The Alchemist,1110.94,Larkana,Books,2024-03-17
+Cuisinart Coffee Maker,20052.35,Larkana,Home & Kitchen,2024-02-19
+Dell XPS 15,111249.03,Rawalpindi,Electronics,2024-11-10
+Anker PowerBank 26800,271880.26,Multan,Electronics,2024-06-24
+Gym Resistance Bands Set,9880.98,Quetta,Sports,2024-05-07
+Bodum French Press,18769.27,Sukkur,Home & Kitchen,2024-11-26
+Fitbit Charge 6,8177.32,Hyderabad,Sports,2024-07-25
+Lodge Cast Iron Pan,23502.66,Gujranwala,Home & Kitchen,2024-07-01
+Zara Blazer,8585.87,Larkana,Clothing,2024-10-03
+iPad Air,44997.33,Multan,Electronics,2024-03-26
+Instant Pot Duo 7-in-1,39921.28,Multan,Home & Kitchen,2024-05-18
+Logitech MX Master 3,34614.9,Larkana,Electronics,2024-07-12
+Deep Work,843.07,Rawalpindi,Books,2024-08-10
+Canon EOS R50,108916.4,Bahawalpur,Electronics,2024-05-27
+Zara Blazer,3882.05,Islamabad,Clothing,2024-10-30
+JBL Flip 6,119868.87,Rawalpindi,Electronics,2024-09-16
+Educated,1022.41,Sargodha,Books,2024-05-17
+Sony WH-1000XM5,161278.19,Lahore,Electronics,2024-08-15
+Calvin Klein T-Shirt,2008.36,Gujranwala,Clothing,2024-01-20
+Lodge Cast Iron Pan,6968.8,Gujranwala,Home & Kitchen,2024-08-30
+Uniqlo Fleece Jacket,6947.58,Larkana,Clothing,2024-03-13
+Zero to One,593.63,Hyderabad,Books,2024-07-24
+Garmin Forerunner 265,16753.89,Faisalabad,Sports,2024-12-11
+Zara Blazer,4528.55,Sargodha,Clothing,2024-03-27
+Dyson V15 Vacuum,38757.49,Faisalabad,Home & Kitchen,2024-08-18
+Nike Pro Tights,15058.97,Sargodha,Sports,2024-04-18
+Instant Pot Duo 7-in-1,44603.57,Lahore,Home & Kitchen,2024-08-28
+Canon EOS R50,206412.18,Larkana,Electronics,2024-09-02
+Adidas Hoodie,3098.05,Hyderabad,Clothing,2024-04-23
+Fitbit Charge 6,4380.3,Peshawar,Sports,2024-01-17
+IKEA Kallax Shelf,23425.37,Sargodha,Home & Kitchen,2024-09-22
+Speedo Swim Goggles,18631.57,Sargodha,Sports,2024-03-07
+Atomic Habits,2181.82,Hyderabad,Books,2024-07-30
+Wilson Tennis Racket,19891.99,Islamabad,Sports,2024-08-23
+Fitbit Charge 6,20979.5,Quetta,Sports,2024-10-26
+IKEA Kallax Shelf,13475.21,Larkana,Home & Kitchen,2024-03-12
+Wilson Tennis Racket,26452.88,Lahore,Sports,2024-06-30
+iPhone 15 Pro,44772.57,Sukkur,Electronics,2024-03-30
+Logitech MX Master 3,258272.67,Peshawar,Electronics,2024-08-26
+Dell XPS 15,148934.83,Islamabad,Electronics,2024-11-08
+Hydro Flask 32oz,2597.66,Lahore,Sports,2024-12-11
+Wilson Tennis Racket,1960.17,Multan,Sports,2024-02-09
+H&M Chinos,7184.0,Quetta,Clothing,2024-01-31
+Adidas Football,10163.13,Bahawalpur,Sports,2024-01-13
+Adidas Football,27549.64,Larkana,Sports,2024-01-28
+Sony WH-1000XM5,148608.51,Lahore,Electronics,2024-01-03
+Samsung Galaxy S24,181471.04,Lahore,Electronics,2024-06-06
+Instant Pot Duo 7-in-1,19457.42,Faisalabad,Home & Kitchen,2024-04-24
+The Alchemist,1670.47,Quetta,Books,2024-11-07
+Garmin Forerunner 265,6729.03,Sargodha,Sports,2024-02-28
+Tommy Hilfiger Belt,1623.52,Quetta,Clothing,2024-04-05
+Gym Resistance Bands Set,14084.02,Karachi,Sports,2024-08-24
+Philips Air Fryer,18265.72,Quetta,Home & Kitchen,2024-04-11
+Tommy Hilfiger Belt,5832.96,Lahore,Clothing,2024-09-11
+Bodum French Press,42235.4,Rawalpindi,Home & Kitchen,2024-06-15
+Sony WH-1000XM5,108362.24,Peshawar,Electronics,2024-06-21
+Under Armour Backpack,21109.29,Peshawar,Sports,2024-12-27
+Fitbit Charge 6,13584.11,Rawalpindi,Sports,2024-08-27
+Philips Air Fryer,26457.55,Lahore,Home & Kitchen,2024-06-02
+Under Armour Backpack,14513.19,Lahore,Sports,2024-03-11
+iPad Air,124356.63,Sukkur,Electronics,2024-06-17
+iPad Air,91710.31,Multan,Electronics,2024-06-03
+Lodge Cast Iron Pan,6594.55,Gujranwala,Home & Kitchen,2024-07-15
+Zero to One,2036.08,Peshawar,Books,2024-07-02
+Atomic Habits,2136.38,Multan,Books,2024-05-12
+Zero to One,1039.43,Sialkot,Books,2024-01-21
+Nike Pro Tights,6136.33,Faisalabad,Sports,2024-10-26
+Dyson V15 Vacuum,22746.01,Rawalpindi,Home & Kitchen,2024-05-03
+IKEA Kallax Shelf,38526.79,Peshawar,Home & Kitchen,2024-07-25
+The 4-Hour Workweek,736.47,Rawalpindi,Books,2024-12-05
+Canon EOS R50,43076.27,Faisalabad,Electronics,2024-06-09
+Gym Resistance Bands Set,13501.7,Hyderabad,Sports,2024-11-12
+iPhone 15 Pro,163475.13,Sialkot,Electronics,2024-06-26
+OXO Good Grips Set,7522.82,Multan,Home & Kitchen,2024-11-03
+Garmin Forerunner 265,13766.93,Lahore,Sports,2024-10-12
+Philips Air Fryer,29575.79,Quetta,Home & Kitchen,2024-02-22
+H&M Chinos,7579.0,Sukkur,Clothing,2024-04-21
+Sony WH-1000XM5,252161.01,Peshawar,Electronics,2024-07-28
+Nike Air Force 1,3791.41,Sargodha,Clothing,2024-10-06
+Deep Work,1245.2,Hyderabad,Books,2024-04-07
+Speedo Swim Goggles,9819.67,Larkana,Sports,2024-12-19
+Gym Resistance Bands Set,18368.11,Islamabad,Sports,2024-08-14
+The Alchemist,1924.63,Lahore,Books,2024-10-21
+MacBook Air M3,84667.64,Sukkur,Electronics,2024-10-07
+Canon EOS R50,183639.46,Quetta,Electronics,2024-07-06
+Cuisinart Coffee Maker,44044.86,Sialkot,Home & Kitchen,2024-06-15
+JBL Flip 6,224028.79,Islamabad,Electronics,2024-08-18
+Fitbit Charge 6,22434.8,Lahore,Sports,2024-09-29
+iPad Air,93803.18,Rawalpindi,Electronics,2024-12-29
+IKEA Kallax Shelf,37419.72,Larkana,Home & Kitchen,2024-07-14
+OXO Good Grips Set,6283.57,Sukkur,Home & Kitchen,2024-09-19
+OXO Good Grips Set,23664.72,Multan,Home & Kitchen,2024-12-08
+Nike Air Force 1,8449.66,Sukkur,Clothing,2024-03-04
+H&M Chinos,3546.25,Sialkot,Clothing,2024-12-02
+Wilson Tennis Racket,12958.13,Sukkur,Sports,2024-12-16
+Ralph Lauren Polo,6511.37,Karachi,Clothing,2024-01-06
+Sony WH-1000XM5,193823.27,Larkana,Electronics,2024-07-05
+Adidas Hoodie,10021.16,Faisalabad,Clothing,2024-05-20
+Levi's 501 Jeans,11056.25,Sukkur,Clothing,2024-12-09
+MacBook Air M3,155662.5,Islamabad,Electronics,2024-10-02
+KitchenAid Stand Mixer,36035.32,Gujranwala,Home & Kitchen,2024-11-11
+Cuisinart Coffee Maker,11254.23,Sargodha,Home & Kitchen,2024-07-29
+Nike Air Force 1,3075.83,Faisalabad,Clothing,2024-12-06
+Dyson V15 Vacuum,25362.58,Sukkur,Home & Kitchen,2024-03-19
+iPhone 15 Pro,249111.22,Lahore,Electronics,2024-07-18
+Thinking Fast and Slow,1977.47,Islamabad,Books,2024-11-05
+Under Armour Backpack,23504.76,Karachi,Sports,2024-01-21
+Tommy Hilfiger Belt,6170.59,Gujranwala,Clothing,2024-04-27
+Lodge Cast Iron Pan,10971.97,Lahore,Home & Kitchen,2024-03-28
+iPhone 15 Pro,77777.85,Bahawalpur,Electronics,2024-09-15
+Atomic Habits,594.43,Peshawar,Books,2024-04-20
+Dell XPS 15,24145.01,Faisalabad,Electronics,2024-07-19
+Nike Pro Tights,6238.37,Lahore,Sports,2024-04-21
+The Psychology of Money,2173.77,Sargodha,Books,2024-06-22
+Wilson Tennis Racket,13617.9,Sukkur,Sports,2024-03-11
+Tommy Hilfiger Belt,6888.31,Rawalpindi,Clothing,2024-01-15
+KitchenAid Stand Mixer,37672.45,Peshawar,Home & Kitchen,2024-05-07
+KitchenAid Stand Mixer,11424.23,Sialkot,Home & Kitchen,2024-03-06
+Speedo Swim Goggles,18646.88,Bahawalpur,Sports,2024-04-02
+Puma Running Shoes,5043.09,Multan,Clothing,2024-08-09
+MacBook Air M3,60146.63,Sialkot,Electronics,2024-04-16
+Anker PowerBank 26800,91799.02,Karachi,Electronics,2024-10-01
+Decathlon Yoga Mat,24137.68,Islamabad,Sports,2024-10-15
+Cuisinart Coffee Maker,42896.14,Karachi,Home & Kitchen,2024-08-05
+Uniqlo Fleece Jacket,4744.04,Sukkur,Clothing,2024-04-04
+Adidas Hoodie,2552.48,Hyderabad,Clothing,2024-11-04
+Wilson Tennis Racket,10744.19,Larkana,Sports,2024-04-06
+Nike Air Force 1,11028.16,Peshawar,Clothing,2024-03-01
+Nike Air Force 1,1779.75,Islamabad,Clothing,2024-05-23
+Educated,428.44,Islamabad,Books,2024-08-27
+Puma Running Shoes,6928.28,Gujranwala,Clothing,2024-08-11
+The Alchemist,455.61,Sukkur,Books,2024-05-23
+Uniqlo Fleece Jacket,3082.87,Peshawar,Clothing,2024-11-07
+Puma Running Shoes,11366.65,Sialkot,Clothing,2024-09-08
+Educated,1085.33,Sargodha,Books,2024-10-08
+Samsung Galaxy S24,218374.27,Hyderabad,Electronics,2024-03-02
+Dyson V15 Vacuum,31847.3,Quetta,Home & Kitchen,2024-10-04
+The Psychology of Money,568.22,Bahawalpur,Books,2024-05-18
+Cuisinart Coffee Maker,17455.91,Quetta,Home & Kitchen,2024-02-15
+Nestle Nescafe Machine,1418.14,Bahawalpur,Home & Kitchen,2024-03-18
+Sony WH-1000XM5,243370.23,Rawalpindi,Electronics,2024-12-09
+iPad Air,252218.07,Sukkur,Electronics,2024-02-14
+Fitbit Charge 6,16905.89,Gujranwala,Sports,2024-08-03
+The Alchemist,2148.54,Faisalabad,Books,2024-08-09
+Garmin Forerunner 265,859.59,Rawalpindi,Sports,2024-06-28
+OXO Good Grips Set,18518.69,Karachi,Home & Kitchen,2024-09-18
+Logitech MX Master 3,69362.02,Faisalabad,Electronics,2024-03-22
+Tommy Hilfiger Belt,5509.96,Islamabad,Clothing,2024-03-19
+Samsung Galaxy S24,34923.95,Lahore,Electronics,2024-07-17
+Nestle Nescafe Machine,7228.13,Karachi,Home & Kitchen,2024-10-20
+Calvin Klein T-Shirt,10406.77,Islamabad,Clothing,2024-01-10
+Ralph Lauren Polo,9617.32,Bahawalpur,Clothing,2024-01-10
+Calvin Klein T-Shirt,7594.32,Lahore,Clothing,2024-07-21
+The Psychology of Money,1679.54,Peshawar,Books,2024-03-31
+Anker PowerBank 26800,191892.45,Lahore,Electronics,2024-10-23
+Garmin Forerunner 265,15071.28,Sialkot,Sports,2024-06-24
+Dell XPS 15,93315.09,Faisalabad,Electronics,2024-02-27
+Dyson V15 Vacuum,36626.46,Rawalpindi,Home & Kitchen,2024-07-14
+Philips Air Fryer,20564.46,Larkana,Home & Kitchen,2024-11-23
+Dyson V15 Vacuum,13247.62,Hyderabad,Home & Kitchen,2024-11-04
+Zero to One,562.37,Karachi,Books,2024-11-14
+Wilson Tennis Racket,21892.26,Rawalpindi,Sports,2024-05-23
+Sapiens,1502.86,Multan,Books,2024-03-14
+KitchenAid Stand Mixer,3454.86,Larkana,Home & Kitchen,2024-10-08
+Logitech MX Master 3,60964.61,Rawalpindi,Electronics,2024-01-06
+iPad Air,29703.68,Bahawalpur,Electronics,2024-03-06
+The Alchemist,1710.69,Sargodha,Books,2024-02-13
+iPhone 15 Pro,52422.58,Peshawar,Electronics,2024-05-10
+Levi's 501 Jeans,4635.1,Sukkur,Clothing,2024-04-05
+Puma Running Shoes,1457.54,Sargodha,Clothing,2024-04-15
+Sony WH-1000XM5,109704.31,Karachi,Electronics,2024-02-26
+Bodum French Press,42699.2,Karachi,Home & Kitchen,2024-06-15
+KitchenAid Stand Mixer,7255.27,Rawalpindi,Home & Kitchen,2024-07-29
+Lodge Cast Iron Pan,4821.5,Sargodha,Home & Kitchen,2024-02-16
+Thinking Fast and Slow,866.7,Sukkur,Books,2024-08-09
+Wilson Tennis Racket,18772.11,Multan,Sports,2024-07-22
+Sony WH-1000XM5,74383.86,Lahore,Electronics,2024-01-11
+iPhone 15 Pro,43529.14,Peshawar,Electronics,2024-12-09
+Adidas Hoodie,2763.34,Lahore,Clothing,2024-10-21
+Dell XPS 15,99760.99,Faisalabad,Electronics,2024-02-04
+Thinking Fast and Slow,755.39,Multan,Books,2024-04-22
+Garmin Forerunner 265,19981.95,Hyderabad,Sports,2024-12-26
+MacBook Air M3,126030.45,Multan,Electronics,2024-07-28
+iPad Air,9779.12,Larkana,Electronics,2024-01-13
+MacBook Air M3,117705.85,Islamabad,Electronics,2024-11-08
+JBL Flip 6,238164.76,Sialkot,Electronics,2024-04-20
+Thinking Fast and Slow,933.18,Quetta,Books,2024-03-17
+Hydro Flask 32oz,4103.91,Sukkur,Sports,2024-10-25
+Calvin Klein T-Shirt,7308.95,Faisalabad,Clothing,2024-05-08
+Speedo Swim Goggles,8569.9,Quetta,Sports,2024-11-08
+Canon EOS R50,92345.43,Karachi,Electronics,2024-11-17
+KitchenAid Stand Mixer,20958.62,Hyderabad,Home & Kitchen,2024-06-18
+H&M Chinos,6230.27,Larkana,Clothing,2024-01-25
+Thinking Fast and Slow,2096.55,Rawalpindi,Books,2024-03-27
+Levi's 501 Jeans,8900.51,Multan,Clothing,2024-06-15
